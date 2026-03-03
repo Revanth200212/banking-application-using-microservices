@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: banking.apigateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: lb://BANKING.AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+          filters:
+            - AuthenticationFilter
+
+        - id: account-service
+          uri: lb://BANKING.ACCOUNT-SERVICE
+          predicates:
+            - Path=/accounts/**
+          filters:
+            - AuthenticationFilter
+
+        - id: transaction-service
+          uri: lb://BANKING.TRANSACTION-SERVICE
+          predicates:
+            - Path=/transactions/**
+          filters:
+            - AuthenticationFilter
